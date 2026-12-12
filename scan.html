@@ -25,7 +25,7 @@ li{display:flex;justify-content:space-between;gap:10px;align-items:center;paddin
 li:first-child{border-top:0}li span.q{color:var(--mut);white-space:nowrap}
 li button{min-height:34px;padding:4px 10px}
 #note{color:var(--mut);font-size:15px;min-height:1.4em}
-#codes svg{width:100%;max-width:340px;display:block;margin:8px auto;border-radius:8px}
+#codes svg{width:100%;max-width:340px;height:auto;aspect-ratio:1;display:block;margin:8px auto;border-radius:8px}#cn:empty{display:none}
 .hide{display:none}
 small{color:var(--mut)}
 </style>
@@ -227,9 +227,9 @@ function qrCodes(list){
 
 
 const L = {
- en:{t:'Scan for your PC',intro:'Scan barcodes with your iPhone. Then show the code to your PC.',cam:'Start camera',stop:'Stop camera',aim:'Point at a barcode',ph:'Or type an item',add:'Add',lh:'Your scan list',empty:'Nothing scanned yet.',mk:'Make code for my PC',ch:'Your list code',part:(i,n)=>'Code '+i+' of '+n,prev:'Back',next:'Next code',how:'On the PC, open Family Shopping Network, then Tools, Scan a QR, and hold this up to the webcam. If there is more than one code, show them one after another.',priv:'Nothing leaves your phone except the barcode number, sent to Open Food Facts to look up the product name. Your list is not saved and is gone when you close this page.',denied:'The camera is off for this page. Allow it in Safari settings.',nocam:'No camera was found.',got:n=>'Added: '+n,again:n=>'Added another: '+n,unknown:c=>'Item '+c,rm:'Remove',empt:'Add something first.'},
- es:{t:'Escanea para tu PC',intro:'Escanea códigos de barras con tu iPhone. Luego muestra el código a tu PC.',cam:'Iniciar cámara',stop:'Detener cámara',aim:'Apunta a un código de barras',ph:'O escribe un artículo',add:'Añadir',lh:'Tu lista escaneada',empty:'Aún no has escaneado nada.',mk:'Crear código para mi PC',ch:'El código de tu lista',part:(i,n)=>'Código '+i+' de '+n,prev:'Atrás',next:'Siguiente código',how:'En el PC, abre Family Shopping Network, luego Herramientas, Escanear un QR, y muéstralo a la cámara web. Si hay más de un código, muéstralos uno tras otro.',priv:'Solo sale de tu teléfono el número del código de barras, enviado a Open Food Facts para buscar el nombre del producto. Tu lista no se guarda y desaparece al cerrar esta página.',denied:'La cámara está desactivada para esta página. Permítela en los ajustes de Safari.',nocam:'No se encontró ninguna cámara.',got:n=>'Añadido: '+n,again:n=>'Añadido otro: '+n,unknown:c=>'Artículo '+c,rm:'Quitar',empt:'Añade algo primero.'},
- fr:{t:'Scanner pour votre PC',intro:'Scannez des codes-barres avec votre iPhone. Montrez ensuite le code à votre PC.',cam:'Démarrer la caméra',stop:'Arrêter la caméra',aim:'Visez un code-barres',ph:'Ou saisissez un article',add:'Ajouter',lh:'Votre liste scannée',empty:'Rien de scanné pour l’instant.',mk:'Créer le code pour mon PC',ch:'Le code de votre liste',part:(i,n)=>'Code '+i+' sur '+n,prev:'Retour',next:'Code suivant',how:'Sur le PC, ouvrez Family Shopping Network, puis Outils, Scanner un QR, et présentez-le à la webcam. S’il y a plusieurs codes, montrez-les l’un après l’autre.',priv:'Seul le numéro du code-barres quitte votre téléphone, envoyé à Open Food Facts pour trouver le nom du produit. Votre liste n’est pas enregistrée et disparaît à la fermeture de cette page.',denied:'La caméra est désactivée pour cette page. Autorisez-la dans les réglages de Safari.',nocam:'Aucune caméra trouvée.',got:n=>'Ajouté : '+n,again:n=>'Autre ajouté : '+n,unknown:c=>'Article '+c,rm:'Retirer',empt:'Ajoutez d’abord quelque chose.'}
+ en:{t:'Scan for your PC',intro:'Scan barcodes with your iPhone. Then show the code to your PC.',cam:'Start camera',stop:'Stop camera',aim:'Point at a barcode',ph:'Or type an item',add:'Add',lh:'Your scan list',empty:'Nothing scanned yet.',mk:'Make code for my PC',ch:'Your list code',part:(i,n)=>'Code '+i+' of '+n,prev:'Back',next:'Next code',how:'On the PC, open Family Shopping Network, then Tools, Scan a QR, and hold this up to the webcam. If there is more than one code, show them one after another.',priv:'Nothing leaves your phone except the barcode number, sent to Open Food Facts and its sister databases to look up the product name. Your list is not saved and is gone when you close this page.',denied:'The camera is off for this page. Allow it in Safari settings.',nocam:'No camera was found.',got:n=>'Added: '+n,again:n=>'Added another: '+n,unknown:c=>'Item '+c,rm:'Remove',empt:'Add something first.',nofound:'Barcode read, but no product name was found. Tap the item to name it.',tapname:'Tap to name',namePrompt:'Name this item'},
+ es:{t:'Escanea para tu PC',intro:'Escanea códigos de barras con tu iPhone. Luego muestra el código a tu PC.',cam:'Iniciar cámara',stop:'Detener cámara',aim:'Apunta a un código de barras',ph:'O escribe un artículo',add:'Añadir',lh:'Tu lista escaneada',empty:'Aún no has escaneado nada.',mk:'Crear código para mi PC',ch:'El código de tu lista',part:(i,n)=>'Código '+i+' de '+n,prev:'Atrás',next:'Siguiente código',how:'En el PC, abre Family Shopping Network, luego Herramientas, Escanear un QR, y muéstralo a la cámara web. Si hay más de un código, muéstralos uno tras otro.',priv:'Solo sale de tu teléfono el número del código de barras, enviado a Open Food Facts y sus bases hermanas para buscar el nombre del producto. Tu lista no se guarda y desaparece al cerrar esta página.',denied:'La cámara está desactivada para esta página. Permítela en los ajustes de Safari.',nocam:'No se encontró ninguna cámara.',got:n=>'Añadido: '+n,again:n=>'Añadido otro: '+n,unknown:c=>'Artículo '+c,rm:'Quitar',empt:'Añade algo primero.',nofound:'Código leído, pero no se encontró el nombre del producto. Toca el artículo para nombrarlo.',tapname:'Toca para nombrar',namePrompt:'Nombre del artículo'},
+ fr:{t:'Scanner pour votre PC',intro:'Scannez des codes-barres avec votre iPhone. Montrez ensuite le code à votre PC.',cam:'Démarrer la caméra',stop:'Arrêter la caméra',aim:'Visez un code-barres',ph:'Ou saisissez un article',add:'Ajouter',lh:'Votre liste scannée',empty:'Rien de scanné pour l’instant.',mk:'Créer le code pour mon PC',ch:'Le code de votre liste',part:(i,n)=>'Code '+i+' sur '+n,prev:'Retour',next:'Code suivant',how:'Sur le PC, ouvrez Family Shopping Network, puis Outils, Scanner un QR, et présentez-le à la webcam. S’il y a plusieurs codes, montrez-les l’un après l’autre.',priv:'Seul le numéro du code-barres quitte votre téléphone, envoyé à Open Food Facts et ses bases sœurs pour trouver le nom du produit. Votre liste n’est pas enregistrée et disparaît à la fermeture de cette page.',denied:'La caméra est désactivée pour cette page. Autorisez-la dans les réglages de Safari.',nocam:'Aucune caméra trouvée.',got:n=>'Ajouté : '+n,again:n=>'Autre ajouté : '+n,unknown:c=>'Article '+c,rm:'Retirer',empt:'Ajoutez d’abord quelque chose.',nofound:'Code lu, mais aucun nom de produit trouvé. Touchez l’article pour le nommer.',tapname:'Touchez pour nommer',namePrompt:'Nom de l’article'}
 };
 const lang=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').slice(0,2).toLowerCase();
 const T=L[lang]||L.en; document.documentElement.lang=L[lang]?lang:'en';
@@ -244,30 +244,33 @@ function render(){
   const ul=$('list');ul.textContent='';
   items.forEach((it,i)=>{
     const li=document.createElement('li'),n=document.createElement('span'),q=document.createElement('span'),b=document.createElement('button');
-    n.textContent=it.name;q.className='q';q.textContent='× '+it.qty;b.textContent=T.rm;
+    n.textContent=it.name;if(it.unnamed){n.style.fontStyle='italic';n.title=T.tapname;}n.style.cursor='pointer';n.onclick=()=>{const v=prompt(T.namePrompt,it.unnamed?'':it.name);if(v&&v.trim()){it.name=v.trim().slice(0,80);it.unnamed=false;render();hideCodes();}};q.className='q';q.textContent='× '+it.qty;b.textContent=T.rm;
     b.onclick=()=>{items.splice(i,1);render();hideCodes();};
     const r=document.createElement('span');r.style.cssText='display:flex;gap:10px;align-items:center';r.append(q,b);li.append(n,r);ul.appendChild(li);
   });
   $('empty').style.display=items.length?'none':'';
 }
 function hideCodes(){$('codes').classList.add('hide');}
-function addItem(name,code){
+function addItem(name,code,unnamed){
   const have=items.find(x=>x.name.toLowerCase()===name.toLowerCase());
   if(have){have.qty=Math.min(99,have.qty+1);$('note').textContent=T.again(name);}
-  else{items.push({name:name.slice(0,80),qty:1,code});$('note').textContent=T.got(name);}
+  else{items.push({name:name.slice(0,80),qty:1,code,unnamed:!!unnamed});$('note').textContent=unnamed?T.nofound:T.got(name);}
   if(navigator.vibrate)navigator.vibrate(40);
   render();hideCodes();
 }
 async function nameFor(code){
-  if(!/^\d{8,14}$/.test(code))return T.unknown(code);
-  try{
-    const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,quantity',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
-    const o=await r.json(),p=o&&o.product;
-    if(p&&p.product_name)return String(p.product_name).trim()+(p.quantity?' '+String(p.quantity).trim():'');
-  }catch(e){}
-  return T.unknown(code);
+  if(!/^\d{8,14}$/.test(code))return '';
+  for(const h of ['world.openfoodfacts.org','world.openproductsfacts.org','world.openbeautyfacts.org','world.openpetfoodfacts.org']){
+    try{
+      const r=await fetch('https://'+h+'/api/v2/product/'+code+'.json?fields=product_name,brands,quantity',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+      const o=await r.json(),p=o&&o.product;
+      if(p&&(p.product_name||p.brands)){const n=[p.brands&&String(p.brands).split(',')[0].trim(),p.product_name&&String(p.product_name).trim()].filter(Boolean);
+        return (n[0]&&n[1]&&n[1].toLowerCase().startsWith(n[0].toLowerCase())?n[1]:n.join(' '))+(p.quantity?' '+String(p.quantity).trim():'');}
+    }catch(e){}
+  }
+  return '';
 }
-async function onCode(code){addItem(await nameFor(code),code);}
+async function onCode(code){const n=await nameFor(code);addItem(n||T.unknown(code),code,!n);}
 
 function tick(){
   if(!stream)return;timer=setTimeout(tick,110);

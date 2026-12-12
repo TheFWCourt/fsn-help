@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Scan for your PC · Family Shopping Network</title>
+<style>
+:root{--ink:#1d1d1f;--mut:#6e6e73;--line:#d2d2d7;--bg:#f5f5f7;--card:#fff;--acc:#0a7d4f}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--mut:#a1a1a6;--line:#3a3a3c;--bg:#000;--card:#1c1c1e;--acc:#30d28a}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.4 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto}
+h1{font-size:24px;margin:4px 0 4px}
+p{margin:6px 0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:10px;display:block}
+.vf{position:relative}.vf i{position:absolute;left:12%;right:12%;top:50%;height:2px;background:#ff453a;opacity:.85}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 14px;min-height:44px}
+button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row input{flex:2}
+input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);min-width:0}
+ul{list-style:none;padding:0;margin:8px 0}
+li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}li span.q{color:var(--mut);white-space:nowrap}
+li button{min-height:34px;padding:4px 10px}
+#note{color:var(--mut);font-size:15px;min-height:1.4em}
+#codes svg{width:100%;max-width:340px;display:block;margin:8px auto;border-radius:8px}
+.hide{display:none}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1 id="t"></h1>
+<p id="intro"></p>
+
+<div class="card" id="scanBox">
+  <div class="vf"><video id="v" playsinline muted></video><i></i></div>
+  <p id="note"></p>
+  <div class="row"><button id="cam" class="go"></button><button id="stop" class="hide"></button></div>
+  <div class="row" style="margin-top:10px"><input id="typed" type="text" enterkeyhint="done" autocomplete="off"><button id="add"></button></div>
+</div>
+
+<div class="card">
+  <strong id="lh"></strong>
+  <ul id="list"></ul>
+  <p id="empty"></p>
+  <button id="mk" class="go" style="width:100%"></button>
+</div>
+
+<div class="card hide" id="codes">
+  <strong id="ch"></strong>
+  <div id="svg"></div>
+  <p id="cn" style="text-align:center"></p>
+  <div class="row"><button id="prev"></button><button id="next"></button></div>
+  <p id="how"></p>
+</div>
+
+<p><small id="priv"></small></p>
+</main>
+<script>
+"use strict";
+// ---------- QR: send the list to another device, or scan one in (9 Dec). Shared by free and Full. ----------
+// The code on screen IS the list: no account, no server, nothing goes over the internet.
+// QR maker: byte mode, error correction M, versions 1 to 20 (ISO/IEC 18004).
+const QR_ECC=[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],QR_BLOCKS=[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+const qrRaw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return Math.floor(r/8);};
+const qrMul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z&255;};
+function qrEcc(data,degree){
+  const div=new Array(degree).fill(0);div[degree-1]=1;let root=1;
+  for(let i=0;i<degree;i++){for(let j=0;j<degree;j++){div[j]=qrMul(div[j],root);if(j+1<degree)div[j]^=div[j+1];}root=qrMul(root,2);}
+  const out=new Array(degree).fill(0);
+  for(const b of data){const f=b^out.shift();out.push(0);div.forEach((c,i)=>out[i]^=qrMul(c,f));}
+  return out;}
+function qrMatrix(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  let v=1;for(;v<=20;v++)if(4+(v<10?8:16)+bytes.length*8<=(qrRaw(v)-QR_ECC[v-1]*QR_BLOCKS[v-1])*8)break;
+  if(v>20)return null;
+  const cap=qrRaw(v)-QR_ECC[v-1]*QR_BLOCKS[v-1],bits=[];
+  const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1);};
+  put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+  put(0,Math.min(4,cap*8-bits.length));put(0,(8-bits.length%8)%8);
+  for(let pad=0xEC;bits.length<cap*8;pad^=0xEC^0x11)put(pad,8);
+  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+  const nb=QR_BLOCKS[v-1],ne=QR_ECC[v-1],raw=qrRaw(v),short=nb-raw%nb,len=Math.floor(raw/nb),blocks=[];
+  for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+len-ne+(i<short?0:1));k+=d.length;const e=qrEcc(d,ne);if(i<short)d.push(0);blocks.push(d.concat(e));}
+  const words=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==len-ne||j>=short)words.push(b[i]);});
+  const size=v*4+17,m=[...Array(size)].map(()=>Array(size).fill(0)),fix=[...Array(size)].map(()=>Array(size).fill(false));
+  const set=(x,y,dark)=>{m[y][x]=dark?1:0;fix[y][x]=true;};
+  for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+  for(const [cx,cy] of [[3,3],[size-4,3],[3,size-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+    const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4);}
+  if(v>1){const n=Math.floor(v/7)+2,step=Math.ceil((v*4+4)/(n*2-2))*2,at=[6];
+    for(let p=size-7;at.length<n;p-=step)at.splice(1,0,p);
+    at.forEach((ax,i)=>at.forEach((ay,j)=>{if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0))return;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}));}
+  const format=mask=>{let r=mask;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const f=((mask<<10)|r)^0x5412,bit=i=>(f>>>i)&1;
+    for(let i=0;i<=5;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));for(let i=9;i<15;i++)set(14-i,8,bit(i));
+    for(let i=0;i<8;i++)set(size-1-i,8,bit(i));for(let i=8;i<15;i++)set(8,size-15+i,bit(i));set(8,size-8,1);};
+  format(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const vb=(v<<12)|r;
+    for(let i=0;i<18;i++){const a=size-11+i%3,b=Math.floor(i/3),on=(vb>>>i)&1;set(a,b,on);set(b,a,on);}}
+  let k=0;
+  for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+    for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,y=((right+1)&2)===0?size-1-vert:vert;
+      if(!fix[y][x]&&k<words.length*8){m[y][x]=(words[k>>>3]>>>(7-(k&7)))&1;k++;}}}
+  const MASKS=[(x,y)=>(x+y)%2,(x,y)=>y%2,(x,y)=>x%3,(x,y)=>(x+y)%3,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+  const flip=mask=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fix[y][x]&&MASKS[mask](x,y)===0)m[y][x]^=1;};
+  const score=()=>{let s=0,dark=0;
+    for(let a=0;a<size;a++)for(const line of [m[a],m.map(r=>r[a])]){let run=1;for(let i=1;i<=size;i++){if(i<size&&line[i]===line[i-1])run++;else{if(run>=5)s+=run-2;run=1;}}
+      const t=line.join('');s+=40*(t.split('10111010000').length-1+t.split('00001011101').length-1);}
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){dark+=m[y][x];if(x&&y&&m[y][x]===m[y-1][x]&&m[y][x]===m[y][x-1]&&m[y][x]===m[y-1][x-1])s+=3;}
+    return s+10*Math.floor(Math.abs(dark*20-size*size*10)/(size*size));};
+  let best=0,low=Infinity;
+  for(let mask=0;mask<8;mask++){flip(mask);format(mask);const s=score();if(s<low){low=s;best=mask;}flip(mask);}
+  flip(best);format(best);
+  return m;}
+function qrSvg(text){
+  const m=qrMatrix(text);if(!m)return'';const n=m.length+8;let d='';
+  m.forEach((row,y)=>row.forEach((on,x)=>{if(on)d+=`M${x+4} ${y+4}h1v1h-1z`;}));
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;}
+
+// ---------- What a code holds: "FSNL1:" and plain ASCII JSON, so every scanner reads it the same. ----------
+const QR_TAG='FSNL1:',QR_ROOM=330;
+const qrAscii=o=>JSON.stringify(o).replace(/[\u007f-￿]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+// A long list becomes several codes. Each holds whole items.
+function qrCodes(list){
+  const rows=list.filter(i=>!i.done).slice(0,200).map(i=>{const r=[String(i.name).slice(0,80),i.qty||1];if(i.note)r.push(String(i.note).slice(0,80));return r;});
+  const parts=[];let part=[],size=0;
+  for(const r of rows){const len=qrAscii(r).length+1;if(part.length&&size+len>QR_ROOM){parts.push(part);part=[];size=0;}part.push(r);size+=len;}
+  if(part.length)parts.push(part);
+  const s=Math.random().toString(36).slice(2,7);
+  return parts.map((items,i)=>QR_TAG+qrAscii({s,i:i+1,n:parts.length,items}));}
+
+  function gray(img) {
+    const { data, width: w, height: h } = img, g = new Uint8Array(w * h);
+    for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (data[j] * 77 + data[j + 1] * 150 + data[j + 2] * 29) >> 8;
+    return g;
+  }
+  // ---------- Barcodes: EAN-13, UPC-A (as EAN-13 with a leading 0), EAN-8 ----------
+  const LCODE = ["3211", "2221", "2122", "1411", "1132", "1231", "1114", "1312", "1213", "3112"].map((s) => [...s].map(Number));
+  const GCODE = LCODE.map((p) => p.slice().reverse());
+  const FIRST = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"];
+  function digit(r, i, tables) {
+    const a = r[i], b = r[i + 1], c = r[i + 2], d = r[i + 3], sum = a + b + c + d;
+    if (!(sum > 0)) return null;
+    const e = [a, b, c, d].map((x) => (x * 7) / sum);
+    let best = null, bestErr = 1e9;
+    for (const [kind, t] of tables) for (let k = 0; k < 10; k++) {
+      const err = Math.abs(e[0] - t[k][0]) + Math.abs(e[1] - t[k][1]) + Math.abs(e[2] - t[k][2]) + Math.abs(e[3] - t[k][3]);
+      if (err < bestErr) { bestErr = err; best = [k, kind]; }
+    }
+    return bestErr < 1.4 ? best : null;
+  }
+  const check = (s) => { let t = 0; for (let i = 0; i < s.length - 1; i++) t += +s[s.length - 2 - i] * (i % 2 ? 1 : 3); return (10 - (t % 10)) % 10 === +s[s.length - 1]; };
+  // r: run widths starting with a dark run. Tries every place a start guard could be.
+  function eanFromRuns(r) {
+    for (let s = 0; s + 43 <= r.length; s += 2) {
+      const u = (r[s] + r[s + 1] + r[s + 2]) / 3;
+      if (!(u >= 1) || Math.abs(r[s] - u) > u * 0.5 || Math.abs(r[s + 1] - u) > u * 0.5 || Math.abs(r[s + 2] - u) > u * 0.5) continue;
+      if (s > 0 && r[s - 1] < u * 3) continue;   // a quiet space before the code
+      for (const n of [6, 4]) {
+        if (s + 3 + n * 4 + 5 + n * 4 + 3 > r.length) continue;
+        let out = "", parity = "", ok = true;
+        for (let k = 0; k < n && ok; k++) {
+          const d = digit(r, s + 3 + k * 4, n === 6 ? [["L", LCODE], ["G", GCODE]] : [["L", LCODE]]);
+          if (!d) ok = false; else { out += d[0]; parity += d[1]; }
+        }
+        const m = s + 3 + n * 4;
+        if (!ok) continue;
+        const mid = [r[m], r[m + 1], r[m + 2], r[m + 3], r[m + 4]];
+        if (mid.some((x) => Math.abs(x - u) > u * 0.7)) continue;
+        for (let k = 0; k < n && ok; k++) {
+          const d = digit(r, m + 5 + k * 4, [["R", LCODE]]);
+          if (!d) ok = false; else out += d[0];
+        }
+        if (!ok) continue;
+        if (n === 6) { const f = FIRST.indexOf(parity); if (f < 0) continue; out = f + out; }
+        if (check(out)) return out;
+      }
+    }
+    return null;
+  }
+  // One line of grey values, in either direction (a code held upside down reads backwards).
+  function eanLine(line, up) {
+    if (up > 1) {   // thin bars in a small picture: read between the pixels
+      const m = line.length * up, big = new Float32Array(m);
+      for (let i = 0; i < m; i++) { const f = i / up, a = Math.floor(f), c = Math.min(line.length - 1, a + 1), t = f - a; big[i] = line[a] * (1 - t) + line[c] * t; }
+      line = big;
+    }
+    const n = line.length; let lo = 255, hi = 0;
+    for (const v of line) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (hi - lo < 40) return null;
+    const win = Math.max(25, n >> 3) | 1, half = win >> 1, bits = new Uint8Array(n);
+    let sum = 0, cnt = 0;
+    for (let i = 0; i < Math.min(n, half + 1); i++) { sum += line[i]; cnt++; }
+    for (let i = 0; i < n; i++) {
+      bits[i] = line[i] < (sum / cnt) * 0.92 ? 1 : 0;
+      const add = i + half + 1, rem = i - half;
+      if (add < n) { sum += line[add]; cnt++; }
+      if (rem >= 0) { sum -= line[rem]; cnt--; }
+    }
+    const runs = []; let cur = bits[0], len = 0, started = false;
+    for (let i = 0; i < n; i++) { if (bits[i] === cur) len++; else { if (started || cur === 1) { runs.push(len); started = true; } cur = bits[i]; len = 1; } }
+    if (started) runs.push(len);
+    return eanFromRuns(runs);
+  }
+  function readBarcode(g, w, h) {
+    for (const spread of [0, 2]) for (let t = 0; t < 2; t++) {   // plain lines first, then lines averaged over a few neighbours; across, then up and down
+      const lines = t ? w : h, len = t ? h : w, line = new Uint8Array(len);
+      for (let k = 0; k < 13; k++) {
+        const at = Math.floor(lines * (0.2 + 0.6 * (k / 12)));
+        for (let i = 0; i < len; i++) {
+          if (!spread) { line[i] = t ? g[i * w + at] : g[at * w + i]; continue; }
+          let sum = 0, cnt = 0;
+          for (let d = -spread; d <= spread; d++) { const a = at + d; if (a < 0 || a >= lines) continue; sum += t ? g[i * w + a] : g[a * w + i]; cnt++; }
+          line[i] = sum / cnt;
+        }
+        const up = spread ? 3 : 1;
+        const a = eanLine(line, up); if (a) return a;
+        const b = eanLine(line.slice().reverse(), up); if (b) return b;
+      }
+    }
+    return null;
+  }
+
+
+const L = {
+ en:{t:'Scan for your PC',intro:'Scan barcodes with your iPhone. Then show the code to your PC.',cam:'Start camera',stop:'Stop camera',aim:'Point at a barcode',ph:'Or type an item',add:'Add',lh:'Your scan list',empty:'Nothing scanned yet.',mk:'Make code for my PC',ch:'Your list code',part:(i,n)=>'Code '+i+' of '+n,prev:'Back',next:'Next code',how:'On the PC, open Family Shopping Network, then Tools, Scan a QR, and hold this up to the webcam. If there is more than one code, show them one after another.',priv:'Nothing leaves your phone except the barcode number, sent to Open Food Facts to look up the product name. Your list is not saved and is gone when you close this page.',denied:'The camera is off for this page. Allow it in Safari settings.',nocam:'No camera was found.',got:n=>'Added: '+n,again:n=>'Added another: '+n,unknown:c=>'Item '+c,rm:'Remove',empt:'Add something first.'},
+ es:{t:'Escanea para tu PC',intro:'Escanea códigos de barras con tu iPhone. Luego muestra el código a tu PC.',cam:'Iniciar cámara',stop:'Detener cámara',aim:'Apunta a un código de barras',ph:'O escribe un artículo',add:'Añadir',lh:'Tu lista escaneada',empty:'Aún no has escaneado nada.',mk:'Crear código para mi PC',ch:'El código de tu lista',part:(i,n)=>'Código '+i+' de '+n,prev:'Atrás',next:'Siguiente código',how:'En el PC, abre Family Shopping Network, luego Herramientas, Escanear un QR, y muéstralo a la cámara web. Si hay más de un código, muéstralos uno tras otro.',priv:'Solo sale de tu teléfono el número del código de barras, enviado a Open Food Facts para buscar el nombre del producto. Tu lista no se guarda y desaparece al cerrar esta página.',denied:'La cámara está desactivada para esta página. Permítela en los ajustes de Safari.',nocam:'No se encontró ninguna cámara.',got:n=>'Añadido: '+n,again:n=>'Añadido otro: '+n,unknown:c=>'Artículo '+c,rm:'Quitar',empt:'Añade algo primero.'},
+ fr:{t:'Scanner pour votre PC',intro:'Scannez des codes-barres avec votre iPhone. Montrez ensuite le code à votre PC.',cam:'Démarrer la caméra',stop:'Arrêter la caméra',aim:'Visez un code-barres',ph:'Ou saisissez un article',add:'Ajouter',lh:'Votre liste scannée',empty:'Rien de scanné pour l’instant.',mk:'Créer le code pour mon PC',ch:'Le code de votre liste',part:(i,n)=>'Code '+i+' sur '+n,prev:'Retour',next:'Code suivant',how:'Sur le PC, ouvrez Family Shopping Network, puis Outils, Scanner un QR, et présentez-le à la webcam. S’il y a plusieurs codes, montrez-les l’un après l’autre.',priv:'Seul le numéro du code-barres quitte votre téléphone, envoyé à Open Food Facts pour trouver le nom du produit. Votre liste n’est pas enregistrée et disparaît à la fermeture de cette page.',denied:'La caméra est désactivée pour cette page. Autorisez-la dans les réglages de Safari.',nocam:'Aucune caméra trouvée.',got:n=>'Ajouté : '+n,again:n=>'Autre ajouté : '+n,unknown:c=>'Article '+c,rm:'Retirer',empt:'Ajoutez d’abord quelque chose.'}
+};
+const lang=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').slice(0,2).toLowerCase();
+const T=L[lang]||L.en; document.documentElement.lang=L[lang]?lang:'en';
+const $=id=>document.getElementById(id);
+$('t').textContent=T.t;$('intro').textContent=T.intro;$('cam').textContent=T.cam;$('stop').textContent=T.stop;
+$('typed').placeholder=T.ph;$('add').textContent=T.add;$('lh').textContent=T.lh;$('empty').textContent=T.empty;
+$('mk').textContent=T.mk;$('ch').textContent=T.ch;$('prev').textContent=T.prev;$('next').textContent=T.next;
+$('how').textContent=T.how;$('priv').textContent=T.priv;
+
+const items=[];let stream=null,timer=0,busy=false,seen='',seenAt=0,codes=[],ci=0;
+function render(){
+  const ul=$('list');ul.textContent='';
+  items.forEach((it,i)=>{
+    const li=document.createElement('li'),n=document.createElement('span'),q=document.createElement('span'),b=document.createElement('button');
+    n.textContent=it.name;q.className='q';q.textContent='× '+it.qty;b.textContent=T.rm;
+    b.onclick=()=>{items.splice(i,1);render();hideCodes();};
+    const r=document.createElement('span');r.style.cssText='display:flex;gap:10px;align-items:center';r.append(q,b);li.append(n,r);ul.appendChild(li);
+  });
+  $('empty').style.display=items.length?'none':'';
+}
+function hideCodes(){$('codes').classList.add('hide');}
+function addItem(name,code){
+  const have=items.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(have){have.qty=Math.min(99,have.qty+1);$('note').textContent=T.again(name);}
+  else{items.push({name:name.slice(0,80),qty:1,code});$('note').textContent=T.got(name);}
+  if(navigator.vibrate)navigator.vibrate(40);
+  render();hideCodes();
+}
+async function nameFor(code){
+  if(!/^\d{8,14}$/.test(code))return T.unknown(code);
+  try{
+    const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,quantity',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+    const o=await r.json(),p=o&&o.product;
+    if(p&&p.product_name)return String(p.product_name).trim()+(p.quantity?' '+String(p.quantity).trim():'');
+  }catch(e){}
+  return T.unknown(code);
+}
+async function onCode(code){addItem(await nameFor(code),code);}
+
+function tick(){
+  if(!stream)return;timer=setTimeout(tick,110);
+  const v=$('v');if(busy||!v.videoWidth)return;busy=true;
+  try{
+    const k=Math.min(1,960/v.videoWidth),c=tick.c||(tick.c=document.createElement('canvas'));
+    c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);
+    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(v,0,0,c.width,c.height);
+    const img=x.getImageData(0,0,c.width,c.height),code=readBarcode(gray(img),img.width,img.height),now=Date.now();
+    if(code&&code===seen&&now-seenAt<1500){seen='';stopCam(true);onCode(code);}
+    else if(code){seen=code;seenAt=now;}
+  }catch(e){}
+  busy=false;
+}
+async function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('note').textContent=T.nocam;return;}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  }catch(e){stream=null;$('note').textContent=(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))?T.denied:T.nocam;return;}
+  const v=$('v');v.srcObject=stream;await v.play().catch(()=>{});
+  $('cam').classList.add('hide');$('stop').classList.remove('hide');$('note').textContent=T.aim;
+  clearTimeout(timer);timer=setTimeout(tick,200);
+}
+function stopCam(keepNote){
+  clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  $('v').srcObject=null;$('cam').classList.remove('hide');$('stop').classList.add('hide');
+  $('cam').textContent=T.cam;if(!keepNote)$('note').textContent='';
+}
+$('cam').onclick=startCam;$('stop').onclick=()=>stopCam();
+function typedAdd(){const s=$('typed').value.trim();if(s){addItem(s,'');$('typed').value='';}}
+$('add').onclick=typedAdd;$('typed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();typedAdd();}});
+
+function showCode(){
+  $('svg').innerHTML=qrSvg(codes[ci]);
+  $('cn').textContent=codes.length>1?T.part(ci+1,codes.length):'';
+  $('prev').style.visibility=ci>0?'visible':'hidden';$('next').style.visibility=ci<codes.length-1?'visible':'hidden';
+}
+$('mk').onclick=()=>{
+  if(!items.length){$('note').textContent=T.empt;return;}
+  codes=qrCodes(items.map(i=>({name:i.name,qty:i.qty,done:false})));ci=0;
+  $('codes').classList.remove('hide');showCode();$('codes').scrollIntoView({behavior:'smooth'});
+};
+$('prev').onclick=()=>{if(ci>0){ci--;showCode();}};
+$('next').onclick=()=>{if(ci<codes.length-1){ci++;showCode();}};
+render();
+window.__scan={readBarcode,gray,qrCodes,qrMatrix,qrSvg,items,addItem};
+</script>
+</body>
+</html>

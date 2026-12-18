@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "name": "English",
+    "html_lang": "en",
+    "og_locale": "en_AU",
+    "thousands": ",",
+    "ai_answer_language": "English"
+  },
+  "common": {
+    "site_name": "Family Shopping Network",
+    "nav": {
+      "index": "Home",
+      "features": "Features",
+      "how-it-works": "How it works",
+      "questions": "Questions",
+      "support": "Help",
+      "whats-new": "What’s new",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "language_label": "Language",
+    "menu_label": "Pages",
+    "footer_by": "Featherworks",
+    "store_soon": "Coming soon to the App Store",
+    "store_get": "Get it on the App Store",
+    "store_get_mac": "Get it on the Mac App Store",
+    "legal_note": "",
+    "legal_note_link": "",
+    "updated": "Updated {date}"
+  },
+  "index": {
+    "title": "Family Shopping Network",
+    "description": "A shopping list with recipes, barcode scanning and your online shop, for iPhone, iPad and Mac. No account with us, no ads, no tracking.",
+    "h1": "Your household shop, made simple.",
+    "sub": "A shopping list with recipes, barcode scanning and your online shop, for iPhone, iPad and Mac. No account with us, no ads, no tracking.",
+    "shot_list": "iPhone: the shopping list",
+    "shot_mac": "Mac: the Home screen",
+    "shot_send": "iPhone: sending the list by QR code",
+    "cards": [
+      {"b": "Scan barcodes", "s": "Point at a pack and it’s on the list"},
+      {"b": "Recipes", "s": "With allergy warnings"},
+      {"b": "Send by QR", "s": "No account needed"},
+      {"b": "Family", "s": "One list for the whole house, with Full"}
+    ],
+    "plans_h": "Free to start. Full for the family.",
+    "plans_p": "The free app is a complete shopping list you can use on its own. Full is a monthly subscription that adds Family, so everyone shares one list, a family chat and a calendar, plus much more. One subscription covers your whole family through Apple Family Sharing.",
+    "plans_link": "Compare Free and Full",
+    "ai_b": "Don’t take our word for it.",
+    "ai_p": "Paste this page into an AI assistant and ask: “In plain words, what does this app do, and what does it keep?” We built it with AI’s help, and we like being checked."
+  },
+  "features": {
+    "title": "Features: Family Shopping Network",
+    "description": "Everything in the free app, and what the Full subscription adds.",
+    "h1": "What’s in the app",
+    "sub": "Everything in the free app, and what Full adds. These are real screens from the app; tap a picture to see it larger.",
+    "free_tag": "Free",
+    "free_h": "The free app",
+    "free": [
+      {"b": "Shopping list", "s": "Up to {free_cap} things still to buy at a time. Ticked items and sample data don’t count."},
+      {"b": "Barcode scanning", "s": "Scan a pack to add it, then tap Scan next for the one after. About {barcodes} products are built in."},
+      {"b": "Recipes", "s": "{recipes} recipes with allergy warnings. Their ingredients go on your list in a tap."},
+      {"b": "Your online shop", "s": "Open your shop’s website inside the app and tick things off as you go."},
+      {"b": "Shops near you", "s": "Find shops and directions on the map."},
+      {"b": "Send by QR", "s": "Pass your list to another phone, iPad or Mac with a QR code. Nothing goes over the internet."},
+      {"b": "Wish list and history", "s": "Save things for another day, and undo or go back to an earlier list."},
+      {"b": "Easy to read", "s": "Big text and a simple mode, in English, French and Spanish."}
+    ],
+    "free_shots": [
+      {"img": "list", "cap": "Your shopping list"},
+      {"img": "recipes", "cap": "Recipes"},
+      {"img": "recipe", "cap": "Allergy warnings"},
+      {"img": "send", "cap": "Send by QR"},
+      {"img": "mac", "cap": "On the Mac"}
+    ],
+    "full_tag": "Full",
+    "full_h": "What Full adds",
+    "full": [
+      {"b": "Family", "s": "One list on everyone’s iPhone, iPad and Mac, with a family chat, a shared calendar and gift ideas. It’s scrambled on your device before it’s shared."},
+      {"b": "Scan one after another", "s": "Keep scanning without stopping, then tidy up at the end."},
+      {"b": "No list limit", "s": "Add as many things as you need."},
+      {"b": "Pictures", "s": "People pictures, the Picture board, and pictures on your lists."},
+      {"b": "Pantry and fridge", "s": "Photos of what you already have at home."},
+      {"b": "More recipes, and Cook and speak", "s": "More dishes to try. Shop it. Cook it. Speak it."},
+      {"b": "Shop floor and aisle guide", "s": "Your list laid out the way the shop is."},
+      {"b": "Receipts and invoices", "s": "Scan them, keep them, find them later."},
+      {"b": "Shops side by side", "s": "Two shops at once on an iPad."}
+    ],
+    "full_shots": [
+      {"img": "f-chat", "cap": "Family chat"},
+      {"img": "f-cal", "cap": "Shared calendar"},
+      {"img": "f-home", "cap": "People pictures"},
+      {"img": "f-athome", "cap": "Pantry and fridge"}
+    ],
+    "full_shots_note": "The Full screens use a made-up family.",
+    "price_h": "What Full costs",
+    "price_p": "Full is a monthly subscription. The App Store shows the price in your currency before you buy. It renews each month until you cancel, and one subscription covers your whole family through Apple Family Sharing. If Full ends, your list and everything on it stays, and Full’s extras lock again."
+  },
+  "how-it-works": {
+    "title": "How it works: Family Shopping Network",
+    "description": "Short guides, from an empty list to a full trolley.",
+    "h1": "How it works",
+    "sub": "Short guides, from an empty list to a full trolley.",
+    "guides": [
+      {"h": "Make your first list", "steps": [
+        "Type what you need in “What do you need?” and press +. Quick-add buttons offer common things.",
+        "Use − and + to change how many.",
+        "Tick an item when it’s in the trolley."
+      ]},
+      {"h": "Scan instead of typing", "steps": [
+        "Choose Scan a barcode and point the camera at a pack.",
+        "When it’s added, tap Scan next for the one after. With Full, just keep scanning.",
+        "If a barcode isn’t known, type its name once and the app remembers it."
+      ], "note": "On a Mac, the app can use your iPhone’s camera when your iPhone is nearby."},
+      {"h": "Cook something", "steps": [
+        "Open a recipe and check its allergy warnings.",
+        "Add its ingredients to your list in a tap."
+      ]},
+      {"h": "Go shopping", "steps": [
+        "Open your online shop inside the app and tick things off as you add them to the trolley.",
+        "Or find shops near you, with directions, on the map."
+      ]},
+      {"h": "Send your list to another device", "steps": [
+        "On the first device, open the menu and choose Send my list.",
+        "On the other, choose Scan a QR and point the camera at the code. It asks before adding anything.",
+        "A long list is split over several codes. Scan them one after another, then tap Add to my list."
+      ]},
+      {"h": "Share with your family", "tag": "Full", "steps": [
+        "On the Family page, start a family.",
+        "Send the invite code to the people you share a home with.",
+        "When they join, the list, chat and calendar are shared, scrambled. A change can take up to a minute to arrive."
+      ]}
+    ]
+  },
+  "questions": {
+    "title": "Questions: Family Shopping Network",
+    "description": "Answers about Family Shopping Network: cost, barcodes, recipes, sharing with your family, and privacy.",
+    "h1": "Got a question? Ask away.",
+    "sub": "Search the answers, or pick a topic. Still stuck? Ask below.",
+    "search_placeholder": "Search the answers…",
+    "topics": [
+      {"cat": "start", "b": "Get started", "s": "The basics"},
+      {"cat": "scan", "b": "Barcodes and recipes", "s": "Scan, look up, cook"},
+      {"cat": "family", "b": "Devices and family", "s": "QR and Family"},
+      {"cat": "full", "b": "Free and Full", "s": "The subscription"},
+      {"cat": "privacy", "b": "Privacy", "s": "What stays where"}
+    ],
+    "items": [
+      {"cat": "start", "q": "What does it cost?", "a": "The app is free to download and use, with no ads. Full is an optional monthly subscription that adds Family and more. [Compare Free and Full](features.html)."},
+      {"cat": "start", "q": "How do I add things to my list?", "a": "Type what you need in “What do you need?” and press +. Quick-add buttons offer common things. Use − and + to change how many, and tick an item when you’ve got it."},
+      {"cat": "start", "q": "Is there a limit on my list?", "a": "The free list holds {free_cap} things still to buy at a time. Ticked items and sample data don’t count, so tick one off to make room. Full has no limit."},
+      {"cat": "start", "q": "Which languages does it speak?", "a": "English, French and Spanish. A native speaker hasn’t checked the French and Spanish yet, so some words may read oddly. Tell us what reads wrong."},
+      {"cat": "start", "q": "Does it work on a PC or Android?", "a": "It’s for iPhone, iPad and Mac. A Windows version is on the way. There’s no Android version yet."},
+      {"cat": "scan", "q": "How do I scan a barcode?", "a": "Choose Scan a barcode and point the camera at a pack. When it’s added, tap Scan next for the one after. With Full you can keep scanning without stopping. The camera is only used when you choose to scan, and no picture is kept."},
+      {"cat": "scan", "q": "A barcode isn’t found. What now?", "a": "About {barcodes} common products are built in. For others, if Look up online is on in Settings, the barcode number is sent to Open Food Facts to find the name. If it still isn’t found, type the name once and the app remembers it."},
+      {"cat": "scan", "q": "Do the recipes warn about allergies?", "a": "Yes. Each recipe shows the common allergens in its ingredients as written. It’s a guide only: brands differ, so always check the label."},
+      {"cat": "scan", "q": "How do the online shops work?", "a": "The shop you pick opens inside the app. You can browse as a guest. If you sign in, you do it directly with the shop, and the app doesn’t read or store your login. Any order or payment happens on the shop’s own site."},
+      {"cat": "family", "q": "How do I get my list onto my other device?", "a": "Send it with a QR code: on one device open the menu and choose Send my list; on the other choose Scan a QR. It asks before adding anything. To keep one list on all your devices all the time, start a family on the Family page. Family is part of Full."},
+      {"cat": "family", "q": "How does Family work?", "a": "Family is part of Full. One person starts a family and sends the invite code. Everyone who joins shares the list, a family chat, a calendar and gift ideas. Everything is scrambled on your device before it’s sent, and only people with the invite code can unscramble it."},
+      {"cat": "family", "q": "My family’s changes aren’t arriving.", "a": "Check that everyone joined the same family and is online. A change can take up to a minute to arrive. Sample data is never shared. Family works in the iPhone, iPad and Mac apps, not in a web browser."},
+      {"cat": "full", "q": "What does Full include?", "a": "Family, scanning one item after another, a list with no limit, pictures, pantry and fridge photos, more recipes, Cook and speak, the shop floor and aisle guide, receipts and invoices, and shops side by side on an iPad. [See it all](features.html)."},
+      {"cat": "full", "q": "How much is Full?", "a": "Full is a monthly subscription. The App Store shows the price in your currency before you buy."},
+      {"cat": "full", "q": "Does one subscription cover my family?", "a": "Yes. Full is shared with your Apple Family Sharing group, so the people in it don’t need to buy their own."},
+      {"cat": "full", "q": "How do I cancel Full?", "a": "Cancel in your Apple Account settings at least a day before it renews. On an iPhone, that’s Settings, then your name, then Subscriptions. Your list and everything on it stays."},
+      {"cat": "full", "q": "I bought Full, but it isn’t showing.", "a": "Open Settings in the app and tap Restore purchases under Full version. If you’re in an Apple Family Sharing group, check that subscription sharing is on."},
+      {"cat": "privacy", "q": "Is my list private?", "a": "Your list stays on your device. If you’re in a family, it’s scrambled on your device before it leaves, and only your family can read it. We can’t. A QR code doesn’t go over the internet."},
+      {"cat": "privacy", "q": "What leaves my device?", "a": "Only what a feature needs, when you use it: a barcode number to Open Food Facts if Look up online is on; your town to Open-Meteo for the weather; your location to Apple Maps when you ask for shops nearby; your family’s scrambled data through our relay; and your own settings to your own iCloud while you’re in a family. Shop websites you open see your visit. Nothing we can read comes to Featherworks. [The details](privacy.html)."},
+      {"cat": "privacy", "q": "Does it send notifications?", "a": "No. The app never sends notifications."},
+      {"cat": "privacy", "q": "How do I delete my data?", "a": "In Settings, choose Erase everything… to clear this device. Deleting the app does the same. If you were in a family, the others keep their copy, and the scrambled copy on our relay is removed once it hasn’t changed for {relay_days} days."}
+    ],
+    "none": "No matching question. Try the box below.",
+    "ask_h": "Still stuck? Two easy ways to ask",
+    "ask_p": "Write your question. Both buttons start with it already written for you, along with a short description of the app.",
+    "ask_placeholder": "Type your question here…",
+    "ask_claude": "Ask Claude",
+    "ask_gpt": "Ask ChatGPT",
+    "ask_mail": "Email us",
+    "ask_copy": "Copy the question",
+    "ask_copied": "Copied",
+    "ask_mail_subject": "Family Shopping Network question",
+    "ask_small": "Your question goes to the AI service or email you choose, not to us. AI can get things wrong, and for allergies always trust the label.",
+    "ask_context": "I use Family Shopping Network (by Featherworks), a shopping list app for iPhone, iPad and Mac. The free app has a shopping list of up to {free_cap} things still to buy, barcode scanning one item at a time (about {barcodes} products built in; others are looked up by barcode number on Open Food Facts if the user switches that on), {recipes} recipes with allergy warnings, an online shop shown inside the app, a store map through Apple Maps, a wish list, and sending a list to another device by QR code. Full is an optional monthly subscription, bought through Apple and shared through Apple Family Sharing, that adds Family (one list, a family chat, a calendar and gift ideas shared with family members, scrambled on the device before it is sent), continuous scanning, no list limit, receipts, pantry photos and more. No account with the developer, no ads, no tracking, no notifications. ",
+    "help_link": "Help page"
+  },
+  "support": {
+    "title": "Help: Family Shopping Network",
+    "description": "Help with Family Shopping Network: your subscription, barcodes, sharing your list and Family.",
+    "h1": "Hello! How can we help?",
+    "intro": "Questions, problems, ideas, or just something that made you smile: write to [{email}](mailto:{email}). No question is too small, and “it does something weird” is a perfectly good start.",
+    "ai_h": "Ask an AI too (please do!)",
+    "ai_p": "Copy this whole page into the AI assistant you like, then add:",
+    "ai_say": "This is the help page for Family Shopping Network, a shopping list app for iPhone, iPad and Mac. Help me sort out this problem: …",
+    "ai_small": "AI can get things wrong, so if its answer doesn’t work, send it to us. Leave out anything private, and for allergies always trust the label.",
+    "sections": [
+      {"h": "Your Full subscription", "p": "Subscribe in the app’s Settings, under Full version. The App Store shows the price before you buy. To cancel, go to your Apple Account settings at least a day before it renews; your list stays. Bought it on another device, or shared with you through Family Sharing? Tap Restore purchases. Refunds are handled by Apple at [reportaproblem.apple.com](https://reportaproblem.apple.com)."},
+      {"h": "The list says it’s full", "p": "The free list holds {free_cap} things still to buy. Tick one off, or remove one, to make room. Full has no limit."},
+      {"h": "A barcode isn’t found", "p": "Type the name once and the app remembers it. Check that Look up online is on in Settings."},
+      {"h": "Getting your list onto another device", "p": "Open the menu and choose Send my list. On the other device choose Scan a QR."},
+      {"h": "Joining a family", "p": "Ask the person who started the family for the invite code, then open the Family page and enter it. Family is part of Full."},
+      {"h": "Family changes aren’t arriving", "p": "Check that everyone joined the same family and is online. Give it up to a minute. Sample data is never shared. Family works in the iPhone, iPad and Mac apps."},
+      {"h": "The map shows nothing nearby", "p": "Allow location for the app in your device’s Settings, then try again."},
+      {"h": "Our French and Spanish", "p": "No native speaker has checked them yet, and some words may read oddly. Run anything odd through an AI and send us what it suggests."},
+      {"h": "Open about AI", "p": "We built this app with help from AI. Check our work, and tell us what you find."}
+    ]
+  },
+  "whats-new": {
+    "title": "What’s new: Family Shopping Network",
+    "description": "Release notes for Family Shopping Network.",
+    "h1": "What’s new",
+    "items": [
+      {"b": "Version 1.0, on its way to the App Store", "p": "For iPhone, iPad and Mac. The free app has a shopping list, barcode scanning, recipes with allergy warnings, your online shop inside the app, a store map, a wish list and send-by-QR. Full, a monthly subscription, adds Family (one shared list, a family chat, a calendar and gift ideas), continuous scanning, receipts, pantry photos and more. In English, French and Spanish."},
+      {"b": "18 December 2026: this website in three languages", "p": "Every page in English, Español and Français, plus new Features, Help and Terms pages."},
+      {"b": "9 December 2026: this website opens", "p": "Questions and answers, and a how-it-works tour."}
+    ]
+  },
+  "privacy": {
+    "title": "Privacy: Family Shopping Network",
+    "description": "Privacy policy for Family Shopping Network, in plain words.",
+    "h1": "Privacy, in plain words",
+    "date": "18 December 2026",
+    "intro": "We don’t collect your information. There’s no account with us, no advertising and no tracking. The app never asks for your date of birth.",
+    "ai_h": "Don’t just take our word for it",
+    "ai_p": "Copy this page into the AI assistant you like and ask:",
+    "ai_say": "In plain words, what leaves my device, who receives it, and what should I watch out for?",
+    "ai_small": "An AI can only read what we have written, and it can get things wrong. If it raises something, tell us.",
+    "sections": [
+      {"h": "What stays on your device", "p": "Your shopping list, pantry, wish list, settings, receipts and the photos you add. Receipt photos can show part of a card number, so they stay on your device. In Settings you can save a copy of your things to a file, or erase everything."},
+      {"h": "Barcodes", "p": "The camera is used only when you choose to scan, and no picture is kept. If a barcode isn’t in the app’s built-in list and Look up online is on, the barcode number is sent to Open Food Facts (openfoodfacts.org). You can turn this off in Settings."},
+      {"h": "Family (part of Full)", "p": "Family is off until you start a family or join one with an invite code. The family’s shared list, chat, calendar, gift ideas, the names people give themselves and the names typed for barcodes are scrambled on your device (AES-256 encryption) before they leave it. The key is in the invite code and on each family member’s device, and we never have it. The scrambled copy is held by a small relay we run on Cloudflare, so each family member’s device can collect it. We can’t read it. Like any internet service, Cloudflare can see the IP address of a device that connects. A family’s scrambled copy is deleted from the relay once it hasn’t changed for {relay_days} days. Birthdays keep only the day and month."},
+      {"h": "Your settings on your other devices", "p": "While you’re in a family, your own settings (such as language, text size, diet and your town) follow you to your other devices through your own iCloud, under your Apple Account. Your food needs are shared with your family only if you say yes."},
+      {"h": "Sharing your list by QR code", "p": "Send my list draws your list as a code on your screen. Another device reads it with its camera. It doesn’t pass through us or the internet. Anyone who can see the code can read the list, including any notes on it."},
+      {"h": "Maps and location", "p": "Your location is used only when you ask to find shops or directions. It is passed to Apple Maps and isn’t kept by us."},
+      {"h": "Weather", "p": "Until you set your town, the weather on Home shows an example city picked by the app, and the app asks Open-Meteo (open-meteo.com) for that city’s forecast. Your own town and location aren’t sent for this, but as with any internet request, Open-Meteo can see your device’s IP address. The town you type, or roughly where you are if you press Use my location, is sent to Open-Meteo to get your forecast."},
+      {"h": "Buying Full", "p": "Full is a monthly subscription bought through Apple. Apple handles the payment and Family Sharing. We never see your name, your payment details or who is in your family. The app only learns from Apple whether Full is active on this device."},
+      {"h": "Online shops", "p": "Shop websites you open are run by those shops. Anything you type there, including a sign-in or payment, goes to the shop under its own privacy policy. The app doesn’t read or store it."},
+      {"h": "Children", "p": "The app doesn’t collect information from anyone, including children."},
+      {"h": "Changes to this page", "p": "If we change this policy, we’ll update the date at the top and note it on the What’s new page."},
+      {"h": "Say hello", "p": "Anything unclear? Write to [{email}](mailto:{email})."}
+    ]
+  },
+  "terms": {
+    "title": "Terms of use: Family Shopping Network",
+    "description": "Terms of use for Family Shopping Network and its Full subscription.",
+    "h1": "Terms of use",
+    "date": "18 December 2026",
+    "intro": "Family Shopping Network is made by Featherworks. These terms are in plain words. Apple’s [Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) applies to the app, and these terms add a few points of our own.",
+    "sections": [
+      {"h": "Using the app", "p": "Use it for your own household’s shopping and planning. Please don’t use it to break the law or to bother anyone."},
+      {"h": "Free and Full", "p": "The app is free to download and use. Full is an optional monthly subscription sold through Apple, and the App Store shows its price before you buy. It renews each month at the same price until you cancel in your Apple Account settings at least a day before it renews. Apple handles payment, cancellation and refunds. One subscription is shared with your Apple Family Sharing group. If Full ends, your list and everything on it stays, and Full’s extras lock again. If we ever change the price, Apple tells subscribers before it applies."},
+      {"h": "Allergies and food", "p": "Allergy warnings and food notes are a guide only. Brands and recipes change, so always check the label. The app isn’t medical or dietary advice."},
+      {"h": "Prices, shops and maps", "p": "Prices, aisle numbers and shop details in the app can be samples or out of date. Online shops shown in the app are run by those shops, and any order or payment is between you and the shop."},
+      {"h": "Family", "p": "Only invite people you trust. Anyone with your family’s invite code can join and see what the family shares. Be kind in family chat."},
+      {"h": "Keeping things running", "p": "We work to keep the app running and your data safe, but we can’t promise it will always be available or free of mistakes. Keep a copy of anything important with Save a copy to a file in Settings."},
+      {"h": "Your rights", "p": "Nothing in these terms takes away rights you have under consumer law, including the Australian Consumer Law."},
+      {"h": "Changes to these terms", "p": "If we change these terms, we’ll update the date at the top and note it on the What’s new page."},
+      {"h": "Contact", "p": "Write to [{email}](mailto:{email})."}
+    ]
+  },
+  "gallery": {
+    "title": "Gallery: Family Shopping Network",
+    "moved": "The gallery is now part of the Features page."
+  }
+}

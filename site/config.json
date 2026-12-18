@@ -1,0 +1,14 @@
+{
+  "languages": ["en", "es", "fr"],
+  "default_language": "en",
+  "base_url": "https://thefwcourt.github.io/fsn-help/",
+  "email": "hello.familyshopping@gmail.com",
+  "free_cap": 20,
+  "built_in_barcodes": 1900,
+  "relay_days": 120,
+  "free_recipes": 8,
+  "app_store_url": "",
+  "mac_app_store_url": "",
+  "pages": ["index", "features", "how-it-works", "questions", "support", "whats-new", "privacy", "terms"],
+  "legal_pages": ["privacy", "terms"]
+}

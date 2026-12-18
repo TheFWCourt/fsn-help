@@ -1,4 +1,4 @@
-body{font:17px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;margin:0;color:#1d1a2e;background:#fbfaff;-webkit-text-size-adjust:100%}
+body{font:17px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;margin:0;color:#1d1a2e;background:#fbfaff;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
 main,header,footer{max-width:900px;margin:0 auto;padding:0 20px}
 a{color:#4a2fb8}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:14px;padding-bottom:12px;border-bottom:2px solid #e6e1fa}

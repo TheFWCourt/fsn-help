@@ -97,12 +97,16 @@ CSS = open(os.path.join(HERE, "site.css"), encoding="utf-8").read()
 # Runs before the page draws. A #es or #fr on any address (the app and old links use these),
 # or a choice saved from the language selector, opens that language. On the English pages
 # only, a first visit follows the browser's language. Anything unsupported stays English.
-LANG_JS = """(function(){var L=%s,D="%s",cur="%s",page="%s",up="%s";
+# Privacy and Terms skip that browser guess while any translation of them still carries
+# legal_note (waiting for a human check), so the links in the app and the App Store
+# open the English text.
+LANG_JS = """(function(){var L=%s,D="%s",cur="%s",page="%s",up="%s",auto=%s;
 function go(l){location.replace(up+(l===D?"":l+"/")+page+location.search)}
 var h=(location.hash||"").slice(1).toLowerCase(),s=null;try{s=localStorage.getItem("fsn-lang")}catch(e){}
 if(L.indexOf(h)>-1){try{localStorage.setItem("fsn-lang",h)}catch(e){}if(h!==cur)go(h);return}
 if(cur!==D)return;
 if(s&&L.indexOf(s)>-1){if(s!==cur)go(s);return}
+if(!auto)return;
 var n=((navigator.languages&&navigator.languages[0])||navigator.language||D).slice(0,2).toLowerCase();
 if(n!==cur&&L.indexOf(n)>-1)go(n)})();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-setlang]");if(a){try{localStorage.setItem("fsn-lang",a.getAttribute("data-setlang"))}catch(x){}}});"""
@@ -138,7 +142,8 @@ def shell(lang, page, body):
          f'<a href="{up}{"" if l == DEFAULT else l + "/"}{fname}" hreflang="{T[l]["meta"]["html_lang"]}" lang="{T[l]["meta"]["html_lang"]}" data-setlang="{l}">{html.escape(T[l]["meta"]["name"])}</a>')
         for l in LANGS)
     foot = " · ".join(f'<a href="{n}.html">{esc(c["nav"][n], lang)}</a>' for n in FOOT)
-    js = LANG_JS % (json.dumps(LANGS), DEFAULT, lang, "" if page == "index" else fname, up)
+    unchecked = page in CFG.get("legal_pages", []) and any(T[l]["common"].get("legal_note") for l in LANGS if l != DEFAULT)
+    js = LANG_JS % (json.dumps(LANGS), DEFAULT, lang, "" if page == "index" else fname, up, "false" if unchecked else "true")
     return f"""<!doctype html>
 <html lang="{t['meta']['html_lang']}">
 <head>

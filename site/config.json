@@ -2,7 +2,7 @@
   "languages": ["en", "es", "fr"],
   "default_language": "en",
   "base_url": "https://thefwcourt.github.io/fsn-help/",
-  "email": "hello.familyshopping@gmail.com",
+  "email": "support@featherworks.app",
   "free_cap": 20,
   "built_in_barcodes": 1900,
   "relay_days": 120,
